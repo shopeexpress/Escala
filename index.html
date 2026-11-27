@@ -159,8 +159,9 @@
               <input
                 id="volumetriaInput"
                 type="text"
-                value="17Mil"
-                class="w-20 bg-blue-600 text-white font-black text-xs sm:text-sm px-2 py-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-300 text-center"
+                value=""
+                placeholder="---"
+                class="w-20 bg-blue-600 text-white placeholder:text-blue-200/70 font-black text-xs sm:text-sm px-2 py-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-300 text-center"
               />
             </div>
 
@@ -169,8 +170,9 @@
               <input
                 id="rotasInput"
                 type="text"
-                value="185"
-                class="w-16 bg-blue-600 text-white font-black text-xs sm:text-sm px-2 py-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-300 text-center"
+                value=""
+                placeholder="---"
+                class="w-16 bg-blue-600 text-white placeholder:text-blue-200/70 font-black text-xs sm:text-sm px-2 py-0.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-300 text-center"
               />
             </div>
 
@@ -389,18 +391,18 @@
 
                   <div class="bg-blue-950 text-white border-2 border-sky-300 rounded-xl px-3.5 py-2 text-center shrink-0 shadow-sm">
                     <div class="text-xs font-extrabold uppercase text-sky-300">📅 DATA</div>
-                    <div id="cardData" class="text-xl font-black text-white mt-0.5">22/11</div>
+                    <div id="cardData" class="text-xl font-black text-white mt-0.5">--/--</div>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                   <div class="bg-blue-950 border-2 border-sky-300 rounded-xl px-3 py-2 flex items-center justify-between">
                     <span class="text-xs font-extrabold uppercase text-sky-300">🎯 Volumetria</span>
-                    <span id="cardVolumetria" class="text-base font-black text-white">17Mil</span>
+                    <span id="cardVolumetria" class="text-base font-black text-white">-</span>
                   </div>
                   <div class="bg-blue-950 border-2 border-sky-300 rounded-xl px-3 py-2 flex items-center justify-between">
                     <span class="text-xs font-extrabold uppercase text-sky-300">🚛 Rotas</span>
-                    <span id="cardRotas" class="text-base font-black text-white">185</span>
+                    <span id="cardRotas" class="text-base font-black text-white">-</span>
                   </div>
                 </div>
               </div>
@@ -676,12 +678,12 @@
 
   <script>
     const STORAGE_KEYS = {
-      STATE: 'escala_spx_v15_state',
-      TEAM: 'escala_spx_v15_team',
-      HISTORY: 'escala_spx_v15_history',
-      LAST_ROLES: 'escala_spx_v15_last_roles',
-      THEME: 'escala_spx_v15_theme',
-      LOGO_DATA: 'escala_spx_v15_logo_data'
+      STATE: 'escala_spx_v16_state',
+      TEAM: 'escala_spx_v16_team',
+      HISTORY: 'escala_spx_v16_history',
+      LAST_ROLES: 'escala_spx_v16_last_roles',
+      THEME: 'escala_spx_v16_theme',
+      LOGO_DATA: 'escala_spx_v16_logo_data'
     };
 
     const DEFAULT_TEAM = [
@@ -787,35 +789,43 @@
       }
     ];
 
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
     function getDefaultState() {
       return {
-        date: '2026-11-22',
+        date: getTodayISO(),
         greeting: 'Boa noite, pessoal! 🙌🏼',
         message: 'Espero que estejam todos bem. Conto com o compromisso e a parceria de todos para realizarmos uma excelente operação.',
-        volumetria: '17Mil',
-        rotas: '185',
-        carretas: ['Rodrigo', 'Yan', 'Edilson'],
-        samu: ['Idacélio', 'Wellington', 'Keven'],
+        volumetria: '',
+        rotas: '',
+        carretas: ['', '', ''],
+        samu: ['', '', ''],
         abastecimento: {
           '01': '',
-          '02': 'Fábio / Diarista',
-          '03': 'Flávio / Diarista',
-          '04': 'Diarista',
-          '05': 'Diarista',
-          '06': 'Diarista'
+          '02': '',
+          '03': '',
+          '04': '',
+          '05': '',
+          '06': ''
         },
         bancadas: {
-          '02': { dupla1A: 'Claudiana', dupla1B: '', dupla2A: 'David', dupla2B: '', sorting: '' },
-          '03': { dupla1A: 'Rodrigo', dupla1B: '', dupla2A: 'Jordão', dupla2B: '', sorting: '' },
-          '04': { dupla1A: 'Erinaldo', dupla1B: 'Willian', dupla2A: 'Edivar', dupla2B: 'Elikely', sorting: 'Vankelma' },
-          '05': { dupla1A: 'Cardoso', dupla1B: 'Wilton', dupla2A: 'Ramiro', dupla2B: 'Regis', sorting: 'Diarista' },
-          '06': { dupla1A: 'Renato', dupla1B: 'Felipe', dupla2A: 'Miguel', dupla2B: 'Alexandre', sorting: 'Diarista' }
+          '02': { dupla1A: '', dupla1B: '', dupla2A: '', dupla2B: '', sorting: '' },
+          '03': { dupla1A: '', dupla1B: '', dupla2A: '', dupla2B: '', sorting: '' },
+          '04': { dupla1A: '', dupla1B: '', dupla2A: '', dupla2B: '', sorting: '' },
+          '05': { dupla1A: '', dupla1B: '', dupla2A: '', dupla2B: '', sorting: '' },
+          '06': { dupla1A: '', dupla1B: '', dupla2A: '', dupla2B: '', sorting: '' }
         },
         apoio: {
-          '5s': 'Ana',
-          'volumoso': 'Ant. Alexandre',
-          'gaiolas': 'Helio',
-          'consertos': 'Berg',
+          '5s': '',
+          'volumoso': '',
+          'gaiolas': '',
+          'consertos': '',
           'letras': '',
           'moto': ''
         }
@@ -833,6 +843,7 @@
     }
 
     let state = loadJSON(STORAGE_KEYS.STATE, getDefaultState());
+    state.date = getTodayISO();
     if (!state.abastecimento || !('01' in state.abastecimento)) {
       state.abastecimento = { '01': '', ...(state.abastecimento || {}) };
     }
@@ -1031,7 +1042,7 @@
     }
 
     function formatShortDate(isoDate) {
-      if (!isoDate) return '22/11';
+      if (!isoDate) return formatShortDate(getTodayISO());
       const parts = isoDate.split('-');
       if (parts.length !== 3) return isoDate;
       return `${parts[2]}/${parts[1]}`;
@@ -1563,6 +1574,9 @@
     }
 
     function limparEscala() {
+      state.date = getTodayISO();
+      state.volumetria = '';
+      state.rotas = '';
       state.carretas = ['', '', ''];
       state.samu = ['', '', ''];
       ABASTECIMENTO_BANCADAS.forEach((num) => {
