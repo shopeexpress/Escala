@@ -650,11 +650,11 @@
         <div class="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-initial justify-end">
           <button
             type="button"
-            onclick="baixarImagemPNG()"
+            onclick="enviarPNGWhatsApp()"
             class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
           >
             <span>🖼️</span>
-            <span>Baixar PNG</span>
+            <span>Enviar PNG no WhatsApp</span>
           </button>
 
           <button
@@ -678,12 +678,12 @@
 
   <script>
     const STORAGE_KEYS = {
-      STATE: 'escala_spx_v16_state',
-      TEAM: 'escala_spx_v16_team',
-      HISTORY: 'escala_spx_v16_history',
-      LAST_ROLES: 'escala_spx_v16_last_roles',
-      THEME: 'escala_spx_v16_theme',
-      LOGO_DATA: 'escala_spx_v16_logo_data'
+      STATE: 'escala_spx_v17_state',
+      TEAM: 'escala_spx_v17_team',
+      HISTORY: 'escala_spx_v17_history',
+      LAST_ROLES: 'escala_spx_v17_last_roles',
+      THEME: 'escala_spx_v17_theme',
+      LOGO_DATA: 'escala_spx_v17_logo_data'
     };
 
     const DEFAULT_TEAM = [
@@ -1038,7 +1038,7 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         el.classList.add('hidden');
-      }, 2600);
+      }, 2800);
     }
 
     function formatShortDate(isoDate) {
@@ -1662,8 +1662,7 @@
       ctx.restore();
     }
 
-    async function baixarImagemPNG() {
-      showToast('🖼️ Gerando imagem PNG com todos os ícones...');
+    async function renderEscalaCanvas() {
       const W = 760;
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -1930,11 +1929,51 @@
         ctx.textAlign = 'left';
       });
 
+      return canvas;
+    }
+
+    function canvasToPngFile(canvas, fileName) {
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            resolve(null);
+            return;
+          }
+          resolve(new File([blob], fileName, { type: 'image/png' }));
+        }, 'image/png', 1.0);
+      });
+    }
+
+    async function enviarPNGWhatsApp() {
+      showToast('🖼️ Preparando PNG para o WhatsApp...');
+      const fileName = `escala-shopee-xpress-${formatShortDate(state.date).replace('/', '-')}.png`;
+      const canvas = await renderEscalaCanvas();
+      const pngFile = await canvasToPngFile(canvas, fileName);
+
+      if (pngFile && navigator.share && navigator.canShare && navigator.canShare({ files: [pngFile] })) {
+        try {
+          await navigator.share({
+            files: [pngFile],
+            title: `Escala Shopee XPRESS ${formatShortDate(state.date)}`
+          });
+          showToast('✅ Selecione o WhatsApp na janela de compartilhamento!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('Envio cancelado.');
+            return;
+          }
+        }
+      }
+
       const link = document.createElement('a');
-      link.download = `escala-shopee-xpress-${formatShortDate(state.date).replace('/', '-')}.png`;
+      link.download = fileName;
       link.href = canvas.toDataURL('image/png', 1.0);
       link.click();
-      showToast('✅ Imagem PNG gerada com todos os ícones!');
+      showToast('📥 PNG baixado! Abrindo WhatsApp...');
+      setTimeout(() => {
+        window.open('https://wa.me/', '_blank', 'noopener,noreferrer');
+      }, 400);
     }
 
     function salvarEscalaNoHistorico() {
